@@ -1,13 +1,12 @@
 # Artificially Data for Claude
 
-Live business data inside Claude. Ask a question and Claude pulls fresh results from public sources: LinkedIn profiles and companies, US government contracts, EU public tenders, hiring activity and B2B leads. Five skills tell Claude which data source to use, how to build a good query, what it costs and how to turn the results into a brief, a shortlist or a table. You pay per answer from prepaid credits, with no subscription and no other account needed.
+Live business data inside Claude. Ask a question and Claude pulls fresh results from public sources: US government contracts, EU public tenders, company job openings and B2B leads. Four skills tell Claude which data source to use, how to build a good query, what it costs and how to turn the results into a brief, a shortlist or a table. You pay per answer from prepaid credits, with no subscription and no other account needed.
 
 | Skill | Ask Claude things like | Data sources |
 | --- | --- | --- |
-| [`linkedin-research`](skills/linkedin-research/SKILL.md) | "Research Acme Corp and the two people I'm meeting there tomorrow" | LinkedIn profiles, company pages, company posts, featured employees |
 | [`us-government-contracts`](skills/us-government-contracts/SKILL.md) | "Find open cybersecurity contracts for a small business in Virginia, and who won similar ones" | SAM.gov opportunities, USAspending awards |
 | [`eu-public-tenders`](skills/eu-public-tenders/SKILL.md) | "Open software tenders in Germany and Austria over €200k, due in at least 3 weeks" | TED (Tenders Electronic Daily) |
-| [`hiring-signals`](skills/hiring-signals/SKILL.md) | "What are our five competitors hiring for right now?" | LinkedIn Jobs, company career sites (Greenhouse, Lever, Ashby, Workday and more) |
+| [`hiring-signals`](skills/hiring-signals/SKILL.md) | "What are our five competitors hiring for right now?" | Company career sites (Greenhouse, Lever, Ashby, Workday and more) |
 | [`b2b-lead-lists`](skills/b2b-lead-lists/SKILL.md) | "Fintech YC companies from 2025 that are hiring, with their contact emails and tech stack" | Y Combinator directory, company websites |
 
 ## Install in Claude Code
@@ -32,9 +31,13 @@ Each data source costs a fixed amount per run (5 to 40 cents) plus a fraction of
 The plugin adds one remote MCP server, `https://artificially-data.netlify.app/mcp`, operated by Artificially, with five tools: `run_data_source`, `get_run_results`, `get_balance`, `buy_credits` and `list_data_sources`. When Claude uses a tool, the plugin sends:
 
 - your API key, in the `Authorization` header, from the plugin's configuration;
-- the request: which data source to run and its input, such as search keywords, company websites or LinkedIn URLs.
+- the request: which data source to run and its input, such as search keywords or company websites.
 
 Our server runs the request on [Apify](https://apify.com), using [Artificially's data collection Actors](https://apify.com/artificially), and returns the results to Claude. It does not receive your conversation, files or anything else from your machine, and the plugin runs no local scripts or hooks. Results are kept for up to 30 days so you can fetch them again. See the [privacy policy](https://artificially-data.netlify.app/privacy.html) and [terms](https://artificially-data.netlify.app/terms.html).
+
+## Data sources and your rights
+
+The data sources collect only publicly available information: public company websites and career pages, SAM.gov, USAspending.gov, TED and the Y Combinator directory. Nothing is collected behind a login. ARTIFICIALLY SRL keeps run results for up to 30 days, on the basis of legitimate interest (GDPR Art. 6(1)(f)) in providing business research. If you appear in results and want your data removed or excluded from future runs, email contact@artificially.io and we will act within 30 days.
 
 ## Responsible use
 

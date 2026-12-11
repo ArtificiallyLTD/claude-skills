@@ -2,25 +2,6 @@
 
 Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`.
 
-## `linkedin-jobs-scraper`
-
-Store page: https://apify.com/artificially/linkedin-jobs-scraper
-
-### Input
-
-- `searchQueries` (array, required): Job search keywords, one query per line; each is searched separately, e.g. "data engineer" or "product manager fintech". Required.
-- `location` (string): Location to search in, as you would type it on LinkedIn Jobs: a city, region or country, e.g. "Berlin, Germany", "San Francisco Bay Area", "United States". Leave empty for worldwide.
-- `maxJobs` (integer; default 100): Maximum number of jobs to save per search query. Integer 1-1000, e.g. 25. LinkedIn returns at most about 1000 jobs per search. Use a small number (10-25) for quick answers.
-- `jobType` (array; one of `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`): Filter by employment type. Array of any of: "full-time", "part-time", "contract", "temporary", "internship", "volunteer", e.g. ["full-time", "contract"]. Empty for all types.
-- `experienceLevel` (array; one of `internship`, `entry`, `associate`, `mid-senior`, `director`, `executive`): Filter by seniority. Array of any of: "internship", "entry", "associate", "mid-senior", "director", "executive", e.g. ["mid-senior"]. Empty for all levels.
-- `datePosted` (string; default "any"; one of `any`, `past-24h`, `past-week`, `past-month`): Only return jobs posted within this window. One of: "any", "past-24h", "past-week", "past-month". Default "any".
-- `remoteFilter` (string; default "any"; one of `any`, `remote`, `on-site`, `hybrid`): Filter by workplace type. One of: "any", "remote", "on-site", "hybrid". Default "any".
-- `compactOutput` (boolean; default false): If true, save a slimmer item per job with only: jobId, title, company, companyUrl, location, listingDateParsed, jobUrl. Drops the logo URL, relative listing date, searchQuery and scrapedAt. Recommended for AI agents and LLM pipelines. Default false keeps the full item.
-
-### Output fields
-
-`jobId`, `title`, `company`, `companyUrl`, `companyLogoUrl`, `location`, `listingDate`, `listingDateParsed`, `jobUrl`, `searchQuery`, `scrapedAt`
-
 ## `career-site-jobs-scraper`
 
 Store page: https://apify.com/artificially/career-site-jobs-scraper

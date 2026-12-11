@@ -1,8 +1,8 @@
 {
   "name": "artificially-data",
   "displayName": "Artificially Data",
-  "description": "Live business data for Claude: LinkedIn research, US government contracts (SAM.gov, USAspending), EU public tenders (TED), hiring signals from LinkedIn and company career sites, and B2B lead lists (YC companies, contacts, tech stacks). Pay per answer from prepaid credits.",
-  "version": "1.1.0",
+  "description": "Live business data for Claude: US government contracts (SAM.gov, USAspending), EU public tenders (TED), hiring signals from company career sites, and B2B lead lists (YC companies, company contacts, tech stacks). Public sources only; anyone listed can ask to be removed. Pay per answer from prepaid credits.",
+  "version": "1.2.0",
   "author": {
     "name": "Artificially",
     "email": "contact@artificially.io",
@@ -11,7 +11,16 @@
   "homepage": "https://artificially-data.netlify.app",
   "repository": "https://github.com/ArtificiallyLTD/claude-skills",
   "license": "MIT",
-  "keywords": ["linkedin", "government-contracts", "sam-gov", "tenders", "lead-generation", "jobs", "hiring", "ycombinator", "business-data"],
+  "keywords": [
+    "government-contracts",
+    "sam-gov",
+    "tenders",
+    "lead-generation",
+    "jobs",
+    "hiring",
+    "ycombinator",
+    "business-data"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/ArtificiallyLTD/claude-skills#readme",
   "supportUrl": "https://github.com/ArtificiallyLTD/claude-skills/issues",
