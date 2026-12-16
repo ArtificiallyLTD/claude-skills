@@ -9,7 +9,7 @@
     {
       "name": "artificially-data",
       "description": "US government contracts, EU public tenders, hiring signals from company career sites and B2B lead lists, paid per answer from prepaid credits.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./",
       "author": {
         "name": "Artificially",

@@ -9,18 +9,10 @@ Live business data inside Claude. Ask a question and Claude pulls fresh results 
 | [`hiring-signals`](skills/hiring-signals/SKILL.md) | "What are our five competitors hiring for right now?" | Company career sites (Greenhouse, Lever, Ashby, Workday and more) |
 | [`b2b-lead-lists`](skills/b2b-lead-lists/SKILL.md) | "Fintech YC companies from 2025 that are hiring, with their contact emails and tech stack" | Y Combinator directory, company websites |
 
-## Install in Claude Code
+## Get started
 
-```
-/plugin install artificially-data --marketplace ArtificiallyLTD/claude-skills
-```
-
-On older Claude Code versions, run `/plugin marketplace add ArtificiallyLTD/claude-skills` and then `/plugin install artificially-data@artificially`.
-
-## Add your API key
-
-1. Buy prepaid credits at **[artificially-data.netlify.app](https://artificially-data.netlify.app)**: card payment by Stripe, credits never expire. Your API key (it starts with `art_`) is shown right after payment.
-2. Claude Code asks for the key when you install the plugin. To add or change it later, run `/plugin`, open **Installed**, choose **artificially-data** and select **Configure**. The key is stored in your system's secure credential store, not in a settings file.
+1. Buy prepaid credits at **[artificially-data.netlify.app](https://artificially-data.netlify.app)**: card payment by Stripe, credits never expire. Your API key (it starts with `art_`) is shown right after payment, with setup steps for Claude Code.
+2. Add the plugin in Claude Code and paste the key when it asks. To change the key later, use the plugin's **Configure** option. The key is stored in your system's secure credential store, not in a settings file.
 
 ## What it costs
 

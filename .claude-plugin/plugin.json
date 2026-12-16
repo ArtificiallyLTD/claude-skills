@@ -2,7 +2,7 @@
   "name": "artificially-data",
   "displayName": "Artificially Data",
   "description": "Live business data for Claude: US government contracts (SAM.gov, USAspending), EU public tenders (TED), hiring signals from company career sites, and B2B lead lists (YC companies, company contacts, tech stacks). Public sources only; anyone listed can ask to be removed. Pay per answer from prepaid credits.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Artificially",
     "email": "contact@artificially.io",

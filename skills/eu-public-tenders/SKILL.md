@@ -11,7 +11,7 @@ Uses the `eu-tenders-scraper` Apify Actor by Artificially, which reads the offic
 
 This plugin connects Claude to the Artificially Data API through its MCP tools (`run_data_source`, `get_run_results`, `get_balance`, `buy_credits`, `list_data_sources`). Runs are paid from the user's prepaid credits, so no other account is needed.
 
-If a tool says no API key is configured, tell the user to buy credits at https://artificially-data.netlify.app (card payment, no subscription; the key is shown right after payment) and to add it in Claude Code with `/plugin`, then **Installed**, this plugin, **Configure**. `get_balance` shows the remaining credit, and `buy_credits` returns a top-up link for the user to open.
+If a tool says no API key is configured, tell the user to buy credits at https://artificially-data.netlify.app (card payment, no subscription; the key is shown right after payment) and to paste it into this plugin's settings in Claude Code (the plugin's **Configure** option). `get_balance` shows the remaining credit, and `buy_credits` returns a top-up link for the user to open.
 
 ## Cost (charged to the user's prepaid credits)
 
