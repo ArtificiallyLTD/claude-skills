@@ -1,6 +1,6 @@
 # Actor reference for b2b-lead-lists
 
-Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`.
+Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`. Use only the field names listed here: the input is checked before a run starts, and unknown fields, wrong types or badly formatted codes are rejected without any charge, with the reason. `list_data_sources` with an `actor` returns the same live list.
 
 ## `ycombinator-scraper`
 
@@ -25,7 +25,6 @@ Store page: https://apify.com/artificially/ycombinator-scraper
 - `includeJobs` (boolean; default false): Set to true to add open roles (title, location, type, salary, equity, experience, visa, skills, URL) listed on each company's public YC page. Needs one extra page request per company; combine with isHiring to skip companies without jobs.
 - `includeSocials` (boolean; default false): Set to true to add LinkedIn, X/Twitter, Facebook, Crunchbase and GitHub links plus year founded, city, country and YC partner from each company's YC page. Also filled automatically whenever includeFounders or includeJobs is on (same page request).
 - `maxResults` (integer): Stop after saving this many companies. Example: 100. Leave empty for all matches (the run also stops at your maximum cost per run).
-- `onlyNewSinceLastRun` (boolean; default false): Set to true to remember companies already returned for this exact search (query + filters) and return only companies you have not seen before. Ideal with Apify Schedules to catch each new batch: you pay only for new companies.
 - `compactOutput` (boolean; default false): Set to true to save a slim item per company with only: name, slug, ycUrl, website, oneLiner, batch, status, industries, location, teamSize, isHiring, linkedin, founders (name, title, linkedin) and jobs (title, location, salary, url). Recommended when an AI agent or LLM reads the results. Leave false for the full item.
 
 ### Output fields

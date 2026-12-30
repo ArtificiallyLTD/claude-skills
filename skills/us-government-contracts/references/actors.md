@@ -1,6 +1,6 @@
 # Actor reference for us-government-contracts
 
-Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`.
+Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`. Use only the field names listed here: the input is checked before a run starts, and unknown fields, wrong types or badly formatted codes are rejected without any charge, with the reason. `list_data_sources` with an `actor` returns the same live list.
 
 ## `samgov-opportunities-scraper`
 
@@ -14,7 +14,7 @@ Store page: https://apify.com/artificially/samgov-opportunities-scraper
 - `pscCodes` (array): Product Service Codes (4 characters) or prefixes. Example: ["R425", "DA01"] (R425 = Engineering and Technical Support). Leave empty for all.
 - `setAsideTypes` (array; one of `SBA`, `SBP`, `8A`, `8AN`, `HZC`, `HZS`, `SDVOSBC`, `SDVOSBS`, `WOSB`, `WOSBSS`, `EDWOSB`, `EDWOSBSS`, `VSA`, `VSS`, `LAS`, `IEE`, `ISBEE`, `BICiv`): Only notices reserved for these small business programs. Use the codes from the allowed values, e.g. ["SBA"] (Total Small Business), ["8A"], ["SDVOSBC"], ["WOSB"], ["HZC"] (HUBZone). Leave empty for all notices, set-aside or not.
 - `agencies` (array): Federal departments, agencies or offices by name or numeric SAM.gov organization ID. Each name is matched to the closest SAM.gov organization. Example: ["Department of Veterans Affairs", "NASA"] or ["Army"]. Leave empty for all agencies.
-- `states` (array): Two-letter US state codes where the work is performed. Example: ["VA", "MD", "TX"]. Invalid codes are ignored. Leave empty for any location.
+- `states` (array): Two-letter US state codes where the work is performed. Example: ["VA", "MD", "TX"]. Codes that are not valid are rejected before the run starts. Leave empty for any location.
 - `postedWithinDays` (integer): Only notices published in the last N days, as an integer from 1 to 3650. Example: 7. Ignored when postedFrom is set. Leave empty for no posted-date limit.
 - `postedFrom` (string): Only notices published on or after this date. Format YYYY-MM-DD, e.g. "2026-01-31". Overrides postedWithinDays.
 - `postedTo` (string): Only notices published on or before this date. Format YYYY-MM-DD, e.g. "2026-03-31".
@@ -27,7 +27,6 @@ Store page: https://apify.com/artificially/samgov-opportunities-scraper
 - `includeAttachments` (boolean; default true): Add the name, size and download URL of every public attachment and external link. Files are not downloaded. With compactOutput on, only the attachmentsCount is returned.
 - `compactOutput` (boolean; default false): Set to true to save a slim item per notice with only the key fields: noticeId, samUrl, title, solicitationNumber, noticeType, postedDate, responseDeadline, daysUntilDeadline, department, subTier, office, naicsCode, setAsideCode, setAside, placeOfPerformance.state, the first point of contact (name, email), attachmentsCount and award (amount, awardeeName). The full description, attachment list, addresses and other fields are dropped. Recommended when an AI agent or LLM reads the results. Leave false for the full item.
 - `maxResults` (integer; default 100): Maximum number of notices to save in this run, from 1 to 10000. Each saved notice is one result. Example: 10 for a quick look, 500 for a full export.
-- `onlyNewSinceLastRun` (boolean; default false): Set to true to skip notices already returned by earlier runs with the same filters. Use it with a Schedule to get only fresh opportunities each day. Seen notice IDs are kept in the named key-value store "samgov-opportunities-monitor".
 
 ### Output fields
 

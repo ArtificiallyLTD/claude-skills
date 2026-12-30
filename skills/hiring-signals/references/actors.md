@@ -1,6 +1,6 @@
 # Actor reference for hiring-signals
 
-Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`.
+Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`. Use only the field names listed here: the input is checked before a run starts, and unknown fields, wrong types or badly formatted codes are rejected without any charge, with the reason. `list_data_sources` with an `actor` returns the same live list.
 
 ## `career-site-jobs-scraper`
 
@@ -20,7 +20,6 @@ Store page: https://apify.com/artificially/career-site-jobs-scraper
 - `maxJobsPerCompany` (integer): Stop after saving this many jobs from a single company. Example: 10. Leave empty for no limit.
 - `maxResults` (integer): Stop the run after saving this many jobs in total across all companies. Example: 50. Leave empty for no limit (the run also stops at your maximum cost per run).
 - `includeDescription` (boolean; default true): Return the full description as both HTML (descriptionHtml) and clean plain text (descriptionText). Set to false for smaller, faster output (Workday and SmartRecruiters then skip per-job detail requests). Descriptions are never returned when compactOutput is on.
-- `onlyNewSinceLastRun` (boolean; default false): Set to true to remember job IDs already returned for this exact input (companies + filters) and return only jobs you have not seen before. Ideal with Apify Schedules: you pay only for new postings.
 - `compactOutput` (boolean; default false): Set to true to save a slim item per job with only the key fields: jobId, platform, company.name, title, department, location, isRemote, workplaceType, employmentType, salary (min, max, currency, interval), postedAt and jobUrl. Descriptions, parsed locations, raw fields and URLs other than jobUrl are dropped. Recommended when an AI agent or LLM reads the results; combine with includeDescription false for the fastest runs. Leave false for the full item.
 
 ### Output fields

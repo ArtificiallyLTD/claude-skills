@@ -38,7 +38,7 @@ Full input options and output fields are in [references/actors.md](references/ac
 
 - **Career sites:** `companies` accepts an ATS URL, the shorthand `platform:slug` (`greenhouse:stripe`, `lever:palantir`, `ashby:ramp`), a company's own careers page (the embedded ATS is detected), or a bare slug that is probed on common platforms. Filter with `keywords`, `excludeKeywords`, `locations`, `departments`, `remoteOnly`, `postedWithinDays`.
 - Set `includeDescription: false` for counts and lists; turn it on for skills, tech stack or salary analysis of a smaller set.
-- For monitoring, `onlyNewSinceLastRun: true` (career sites) returns only roles not seen by earlier runs with the same input.
+- For monitoring, use `postedWithinDays` (for example 7 for a weekly check) so each run returns only recent roles.
 
 ## Workflows
 

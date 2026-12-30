@@ -59,7 +59,7 @@ Full input options and output fields are in [references/actors.md](references/ac
 ## Notes
 
 - Only publicly published contact details are collected, robots.txt is respected by default, and personal emails are subject to GDPR/CAN-SPAM: remind the user to use them lawfully (legitimate interest, opt-out in every message).
-- YC data reflects the public directory at run time; `onlyNewSinceLastRun: true` returns only companies not seen by earlier runs with the same filters, which suits weekly "new YC companies" alerts.
+- YC data reflects the public directory at run time; for weekly "new YC companies" alerts, filter on the newest batch with `batches` (e.g. ["W27"]) and compare with the previous list.
 
 ## Handling results safely
 

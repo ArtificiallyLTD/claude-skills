@@ -1,6 +1,6 @@
 # Actor reference for eu-public-tenders
 
-Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`.
+Generated from the Actors' input schemas. Pass the input as the `input` object of the `run_data_source` tool, with the Actor name as `actor`. Use only the field names listed here: the input is checked before a run starts, and unknown fields, wrong types or badly formatted codes are rejected without any charge, with the reason. `list_data_sources` with an `actor` returns the same live list.
 
 ## `eu-tenders-scraper`
 

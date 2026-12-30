@@ -42,11 +42,12 @@ Full input options and output fields are in [references/actors.md](references/ac
 
 - Translate the user's business into **NAICS codes** (e.g. 541512 computer systems design, 541330 engineering services, 561720 janitorial, 236220 commercial construction). A shorter prefix matches all codes under it (`"5415"`). If unsure, run a keyword search first and look at the `naicsCode` values of good matches.
 - For bidding, always set `openForResponsesOnly: true`, and `postedWithinDays` (e.g. 7 for a weekly scan).
+- For a location, `samgov-opportunities-scraper` takes `states` as a list of two-letter codes (`"states": ["MT"]`). Put the location, the NAICS codes or keywords and `openForResponsesOnly` in the same run, so one run answers the whole question.
 - Small business programs go in `setAsideTypes` (`SBA` total small business, `8A`, `HZC` HUBZone, `SDVOSBC` service-disabled veteran, `WOSB`).
 - `agencies` accepts names ("Department of Veterans Affairs") and `states` takes 2-letter codes for place of performance.
-- `us-contracts-scraper` has no state or location input, and unknown input fields are ignored. For "who wins in Virginia", run it with keywords/NAICS, raise `maxContracts` (e.g. 200, still under $1) and filter the results on `placeOfPerformanceState` or `recipientState` yourself (request those columns with `fields` in `get_run_results`). Its `agency` must be the exact top-tier name, e.g. "Department of Defense".
+- `us-contracts-scraper` has no state or location input, and input fields it does not have are rejected before any charge. For "who wins in Virginia", run it with keywords/NAICS, raise `maxContracts` (e.g. 200, still under $1) and filter the results on `placeOfPerformanceState` or `recipientState` yourself (request those columns with `fields` in `get_run_results`). Its `agency` must be the exact top-tier name, e.g. "Department of Defense".
 - Use `compactOutput: true` for lists; switch it off (with `includeDescription` and `includeAttachments`) only for the few notices the user wants to read in full.
-- For a recurring digest, `onlyNewSinceLastRun: true` returns only notices not seen by earlier runs with the same filters.
+- For a recurring digest, use `postedWithinDays` (for example 7 for a weekly digest) or `postedFrom` so each run returns only recent notices.
 
 ## Bid research workflow
 
